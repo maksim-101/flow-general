@@ -11,7 +11,7 @@ Read `../flow-references/files.md` (relative to this skill's folder) once per se
 
 ## 1. Check the gate
 
-VERIFY.md (or the `Verify` section of `SLICE.md`) shows every `[check]` criterion passing (or voided by a recorded owner decision, verify step 4) and a `Signed off:` line from the owner covering every `[judge]` item, by an answer, a deferral or a go-ahead as verify step 4 records them. If either is missing, go back to `verify`.
+VERIFY.md (or the `Verify` section of `SLICE.md`) shows every `[check]` criterion passing (or voided by a recorded owner decision, or left for after landing, verify step 4) and a `Signed off:` line from the owner covering every `[judge]` item, by an answer, a deferral or a go-ahead as verify step 4 records them. If either is missing, go back to `verify`.
 
 ## 2. Record, on the slice branch
 
@@ -42,6 +42,6 @@ In a project with a tracker, the closing comment, the issue's status and anythin
 
 ## 4. Records after the deploy
 
-A slice that ships a scheduled or unattended job, or code that runs only when someone starts it, reads back its first real runs as `ship-cases.md`, After the deploy, says. When the deploy produced evidence, commit it with a History line for the deploy on a short branch `flow/NN-<slug>-records` from main, created in a command of its own (`files.md` Branch) and in a worktree when the tree is live, and merge it as in step 3.1, also when the merge was the deploy; nothing of it is committed on main directly, and the merged slice branch takes no further commits. With CI on pushes to main, `.flow/**` under `paths-ignore` (`../flow-references/adopt.md`, 6. Tooling and README) keeps this push from starting a build.
+A check left for after landing is observed now, and a slice that ships a scheduled or unattended job, or code that runs only when someone starts it, reads back its first real runs, both as `ship-cases.md`, After the deploy, says. When the deploy produced evidence, commit it with a History line for the deploy on a short branch `flow/NN-<slug>-records` from main, created in a command of its own (`files.md` Branch) and in a worktree when the tree is live, and merge it as in step 3.1, also when the merge was the deploy; nothing of it is committed on main directly, and the merged slice branch takes no further commits. With CI on pushes to main, `.flow/**` under `paths-ignore` (`../flow-references/adopt.md`, 6. Tooling and README) keeps this push from starting a build.
 
 **Done when** evidence the deploy produced came to main through a `flow/NN-<slug>-records` branch, never committed on main directly; `git status --short .flow` prints nothing on main, main is pushed, and the owner has a short report: what shipped, the version, and the slice's numbers, ending with the handover line for a slice boundary (`files.md`, A fresh session after every finished step), whatever the context's share.

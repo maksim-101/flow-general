@@ -50,7 +50,7 @@ Save each piece to `.flow/NN-<slug>/evidence/` under a name that says which crit
 
 Evidence must not come from anything tuned on the same cases: a rule, threshold or prompt written from evaluation misses makes those cases in-sample. When a combination carries the result (a model plus rules, a cache plus a fallback), measure each part alone too. Evidence files and VERIFY.md carry repo-relative paths, the home path written as `~` (the owner's message carries the `file://` links), placeholders for hardware identifiers (display or device UUIDs, serial numbers) and no interpreter headers (`pytest --no-header`).
 
-**Done when** every `[check]` criterion has an evidence file and a pass or fail, or is voided by a recorded owner decision (step 4).
+**Done when** every `[check]` criterion has an evidence file and a pass or fail, is voided by a recorded owner decision, or is left for after landing (step 4).
 
 ## 2. Confirm with a fresh agent (heavy, 5+ criteria, or a criterion about content)
 
@@ -62,7 +62,7 @@ Resolve a disagreement with the agent by looking again, not by majority. Recheck
 
 ## 3. Write VERIFY.md and hand over
 
-`.flow/NN-<slug>/VERIFY.md` (quick: the `Verify` section of `SLICE.md`) holds a table of criterion, evidence and verdict. Below it come the `[judge]` items for the owner. Each names what to look at, the setup the owner does first, where the evidence is, and the build or version identifier under test. Where a chosen mockup exists, put the screenshot of the built result next to the mockup's screenshot. For heavy slices, the list also names the risky paths the owner should click through. A UI that presents generated cases, and an item that asks for a decision from numbers, take the shape `verify-cases.md`, Judgment items, gives.
+`.flow/NN-<slug>/VERIFY.md` (quick: the `Verify` section of `SLICE.md`) holds a table of criterion, evidence and verdict. Below it come the `[judge]` items for the owner, and any `[check]` only the landed slice can show (`owner-input.md`, Answers at verify). Each names what to look at, the setup the owner does first, where the evidence is, and the build or version identifier under test. Where a chosen mockup exists, put the screenshot of the built result next to the mockup's screenshot. For heavy slices, the list also names the risky paths the owner should click through. A UI that presents generated cases, and an item that asks for a decision from numbers, take the shape `verify-cases.md`, Judgment items, gives.
 
 Each FIX.md item marked `options to owner` is listed as a choice item with its options, limits and default; the option the owner picks goes to `fix` as a fix item. Every item that asks the owner to choose follows `verify-cases.md`, Judgment items, for its default and options, and so does every item that asks the owner to listen to, read or compare samples.
 
@@ -77,7 +77,6 @@ When the owner answers, in this session or a later one, the answer goes under ST
 - findings → write them to FIX.md and run `fix`; after a fix round on the owner's findings has already returned here, later scope items and a finding that reverses the outcome go as `../flow-references/owner-input.md`, Answers at verify, says;
 - sign-off → add `Signed off: <date> <items>` to VERIFY.md, commit, and set `Step: ship`. A sign-off that also decides something for later slices (a route, an order, a target) is a standing decision: it goes into AGENTS.md and onto the ITEM.md of the items it changes, and the Signed off line names both;
 - go-ahead without answers → the owner moves on without answering every `[judge]` item: `owner-input.md`, Answers at verify; one on a risk trigger's path or that an irreversible deploy depends on waits for an answer;
-- deferral → `owner-input.md`, Answers at verify;
-- voided check → a `[check]` criterion that an owner decision stops from running (the owner ends the work it would measure): `owner-input.md`, Answers at verify.
+- deferral, voided check, check after landing → `owner-input.md`, Answers at verify.
 
-**Done when** every `[check]` criterion passes or is voided by a recorded owner decision, VERIFY.md is committed, and STATE.md has a History line and either waits on the owner or says `Step: ship` or `Step: fix`.
+**Done when** every `[check]` criterion passes, is voided by a recorded owner decision or is left for after landing, VERIFY.md is committed, and STATE.md has a History line and either waits on the owner or says `Step: ship` or `Step: fix`.

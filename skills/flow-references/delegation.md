@@ -10,7 +10,7 @@ Dispatch: <task number>.<n>, n starting at 1 and raised when the task goes to a 
 Files: <the task's Files>. Do not touch: <files and areas outside the task>
 Read first: <files, the plan's route section>
 Branch: <slice branch or worktree path>; check it before the first edit; every git command names the worktree's absolute path written out after git -C, the commit in a command of its own
-Verify: <exact command>; run it before the first edit as your baseline, and after; a task that changes output other code reads (a report, a shared format, a ranking) also names the wider regression set
+Verify: <exact command>; run it before the first edit as your baseline, and after; a task that changes output other code reads (a report, a shared format, a ranking) also names the wider regression set; output saved as evidence has the home-directory path replaced by `~`
 Commit: <message>; you add a Verified: trailer as one line, the command you ran and its result on the same line as `Verified:`, from a run made after your last edit (a reader of the log takes that line alone, so a heading followed by a list fails); a Rollback: trailer only when undoing takes more than a git revert, naming that step; another file you had to change is named in the message with the reason; do not push
 Stop: when Verify fails twice, stop and report; no third attempt
 Report (sent on failure too): the dispatch, then done / not done / what surprised you / where the brief conflicts with the code, and the commit hashes; a failing test of code another project or session owns may come from a change there mid-run: report that project's current commit, never call it flaky
