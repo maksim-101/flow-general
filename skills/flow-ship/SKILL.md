@@ -11,7 +11,7 @@ Read `../flow-references/files.md` (relative to this skill's folder) once per se
 
 ## 1. Check the gate
 
-VERIFY.md (or the `Verify` section of `SLICE.md`) shows every `[check]` criterion passing (or voided by a recorded owner decision, or left for after landing, verify step 4) and a `Signed off:` line from the owner covering every `[judge]` item, by an answer, a deferral or a go-ahead as verify step 4 records them. If either is missing, go back to `verify`.
+VERIFY.md (or the `Verify` section of `SLICE.md`) shows every `[check]` criterion passing (or voided by a recorded owner decision, or left for after landing, verify step 4) and a `Signed off:` line from the owner covering every `[judge]` item, by an answer, a deferral or a go-ahead as verify step 4 records them. A slice without `[judge]` items needs the line too, resting on the owner's word on its result; the approval of its brief or plan is not that word. If either is missing, go back to `verify`.
 
 ## 2. Record, on the slice branch
 

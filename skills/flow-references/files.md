@@ -37,7 +37,7 @@ Where the agent cannot start helpers, the steps still keep their checks. A check
 
 ## Files
 
-All flow state lives in `.flow/` at the repository root and is committed, evidence included. The records under `.flow/` (the `.md` files of the layout below) are changed with the agent's own file-editing tool, never by a shell command or script (`sed -i`, `cat >>`, PowerShell's `>`, `Out-File` or `Set-Content`, a one-line script). Evidence files may be written by the command producing them.
+All flow state lives in `.flow/` at the repository root and is committed, evidence included. The records under `.flow/` (the `.md` files of the layout below) are changed with the agent's own file-editing tool, never by a shell command or script (`sed -i`, `cat >>`, PowerShell's `>`, `Out-File` or `Set-Content`, a one-line script). Evidence files may be written by the command producing them. Code that is run and maintained lives outside `.flow/`.
 
 ```
 .flow/
@@ -155,7 +155,7 @@ Create or switch a branch, or add a worktree, in a command of its own, and commi
 
 ### A project with a tracker
 
-When the project's `AGENTS.md` `## Method` section has a line `Tracker: <name>, <team or project>`, its issues are the work items and `tracker.md` beside this file applies: read it once per session. Without that line nothing in it applies.
+When the project's `AGENTS.md` `## Method` section has a line `Tracker: <name>, <team or project>`, its issues are the work items and `tracker.md` beside this file applies: read it once per session.
 
 ### Other sessions
 

@@ -5,9 +5,9 @@ description: Planning step of the flow method. Turns an approved BRIEF.md into P
 
 # plan
 
-Decide how the slice gets built and what each change affects, so the owner approves once and `build` can run without asking.
+Decide how the slice gets built and what each change affects, so `build` can run without asking.
 
-Read `../flow-references/files.md` (relative to this skill's folder) once per session. Paths starting `../flow-references/` below are relative to that directory too.
+Read `../flow-references/files.md` once per session. Paths starting `../flow-references/` are relative to this skill's folder.
 
 ## 1. Understand the ground
 
@@ -15,7 +15,7 @@ Read the brief and the code it touches. For a quick slice heading for a joint ap
 
 Research only the unknowns the brief names, through the host's research route, with the output file at `.flow/NN-<slug>/research/<topic>.md`. Its sources are checked as `../flow-references/host.md` says.
 
-Before building anything of your own, survey what exists, each with its numbers: in the repo, in earlier spikes and research, and outside it (the platform's own mechanism, libraries, services, datasets, templates). What the platform ships is the default unless it falls short for a stated reason.
+Before building anything, survey what exists, each with its numbers: in the repo, in earlier spikes and research, and outside it (the platform's own mechanism, libraries, services, datasets, templates). What the platform ships is the default unless it falls short for a stated reason.
 
 When the plan rests on how a third-party API or service behaves, probe it live now, not from its docs at build. A criterion whose target has several granularities, a criterion that measures a property of something the platform displays, and an existing instrument a Verify relies on, are probed before approval as `../flow-references/verify-cases.md`, Probes before approval, says. A question that only a running system can answer becomes a spike task at the front of the plan.
 
@@ -73,6 +73,6 @@ Open with the approval asked and what follows from a yes. Then present the plan 
 - its most fragile assumption ("this plan assumes X; if not, Y"), with the task that tests it earliest;
 - any premise the owner decided on at the brief that evidence since then contradicts.
 
-Departures go under `## Departures from the brief` in PLAN.md (quick: in the `Plan` section), which verify reads with the criteria. Ask the owner for approval; a quick slice's plan is asked with its brief by default (brief step 4). Remarks that come with the approval are sorted as `files.md` describes under owner input after an approval. Then build runs without per-edit approvals.
+Departures go under `## Departures from the brief` in PLAN.md (quick: in the `Plan` section), which verify reads with the criteria. Ask the owner for approval; a quick slice's plan is asked with its brief by default (brief step 4). Remarks that come with the approval are sorted as `files.md` describes under owner input after an approval.
 
 **Done when** the owner has approved, PLAN.md is committed, and STATE.md says `Step: build`, `Next:` the first task, with a History line.

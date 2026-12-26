@@ -68,7 +68,7 @@ Each FIX.md item marked `options to owner` is listed as a choice item with its o
 
 **A new multi-step UI** gets the screenshot check of `verify-cases.md`, Judgment items, before the hand-over.
 
-Then tell the owner the slice is ready for their judgment, with the list. Only now, never earlier. Set STATE.md to `Step: verify`, `Waiting on: the owner: judgment items`.
+Then tell the owner the slice is ready, with the list; with no `[judge]` item, ask for the sign-off alone. Never earlier. Set STATE.md to `Step: verify`, `Waiting on: the owner: judgment items`.
 
 ## 4. Record the answer
 
@@ -76,7 +76,7 @@ When the owner answers, in this session or a later one, the answer goes under ST
 - an `options to owner` item, answered or taking its default, goes back to FIX.md as a fix item and runs `fix` before `Step: ship`; only a deferral (below) carries it unfixed;
 - findings → write them to FIX.md and run `fix`; after a fix round on the owner's findings has already returned here, later scope items and a finding that reverses the outcome go as `../flow-references/owner-input.md`, Answers at verify, says;
 - sign-off → add `Signed off: <date> <items>` to VERIFY.md, commit, and set `Step: ship`. A sign-off that also decides something for later slices (a route, an order, a target) is a standing decision: it goes into AGENTS.md and onto the ITEM.md of the items it changes, and the Signed off line names both;
-- go-ahead without answers → the owner moves on without answering every `[judge]` item: `owner-input.md`, Answers at verify; one on a risk trigger's path or that an irreversible deploy depends on waits for an answer;
+- go-ahead without answers to every `[judge]` item → `owner-input.md`, Answers at verify; one on a risk trigger's path or that an irreversible deploy depends on waits for an answer;
 - deferral, voided check, check after landing → `owner-input.md`, Answers at verify.
 
 **Done when** every `[check]` criterion passes, is voided by a recorded owner decision or is left for after landing, VERIFY.md is committed, and STATE.md has a History line and either waits on the owner or says `Step: ship` or `Step: fix`.
